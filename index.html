@@ -245,22 +245,12 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center top;
+      object-position: center 8%;
       display: block;
     }
 
     /* subtle gradient to blend into page */
-    .hero-photo::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to right,
-        var(--navy) 0%,
-        transparent 20%
-      );
-      pointer-events: none;
-    }
+    /* no overlay — photo hits clean */
 
     /* ── STATS BAR ──────────────────────────────────────────────── */
     .stats {
@@ -723,16 +713,12 @@
       /* Photo comes first in DOM, so it's on top visually */
       .hero-photo {
         order: -1;                /* ensure photo is first */
-        height: 420px;
+        height: 540px;
         width: 100%;
       }
 
       .hero-photo::after {
-        background: linear-gradient(
-          to bottom,
-          transparent 60%,
-          var(--navy) 100%
-        );
+        display: none;
       }
 
       .hero-copy {
@@ -771,7 +757,7 @@
     }
 
     @media (max-width: 480px) {
-      .hero-photo { height: 340px; }
+      .hero-photo { height: 460px; }
       .hero-h1    { font-size: 2.2rem; }
     }
   </style>
